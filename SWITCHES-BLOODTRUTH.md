@@ -57,6 +57,16 @@ once does not compile again. The launcher empties `user/cache` only when a `SHAD
 translation (`$shaderCacheVersion` in the launcher). Pick one `SHADPS4_WAVE64_HOIST` value and keep it, or the
 cache starts over.
 
+### Building up the shader cache
+
+Nothing has to be switched on: every new pipeline is written to `user/cache` shortly after it compiles. Play
+with one `SHADPS4_WAVE64_HOIST` value throughout (changing it clears the cache), visit a heavy scene such as
+the bar once to record it, and close the game normally. The next boot builds everything recorded before the
+game starts, so boots grow longer as the cache grows.
+
+Loading only one scene's pipelines (recorded per level file, built during the loading screen) is possible but
+not built: it would shorten boots, but a scene whose pipelines are not finished in time loses parts again.
+
 ### Sharing the shader cache
 
 A playthrough's cache can be given to other players, so scenes they have never visited do not have to
@@ -147,3 +157,12 @@ the sides and behind (`SHADPS4_AUDIO3D_MIXDOWN=1` folds them flat instead).
   with GPU culling on. `SHADPS4_BT_NO_GPU_CULLING=1` shows everything at a much lower fps.
 - The first time an area is visited, new shaders still cause short hitches (shorter with async pipelines);
   later visits use the disk cache.
+
+## Planned
+
+1. Smoothness first: missing parts in heavy scenes (bar/disco) on a second visit, fps in busy fights.
+2. A cache that works on any GPU: record the game's shaders and their settings instead of translated ones, and
+   translate them again on the receiving PC.
+3. Last: a "free look" switch that moves the head and hand poses with the thumbstick, to look around beyond
+   the game's movement points. It is a camera, not real free roam: no collision, enemies still aim at the
+   point you stand on, and the game may darken the picture when the head is far from that point.
